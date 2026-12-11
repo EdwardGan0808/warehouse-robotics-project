@@ -1,137 +1,86 @@
-# Licence
-Shenzhen Dorabot Inc. (“Dorabot”) is willing to license the software identified below to you only
-under condition that you accept all of the terms contained in this license agreement (“Agreement”).
-By using Dorabot Minions software, downloading or installing this software or data obtained with
-this software you accept the terms of this Agreement.
-If you are not a member of a public funded academic and/or education and/or research institution
-you must obtain a commercial license from Dorabot (Info@dorabot.com).
-You can get more details by reading LICENCE.
-# Introduction
-This repository provides a simulation environment for prototyping opertions research algorithms and other high-level path-finding algorithms for multiagent systems in logistics sorting scenarios. 
+# Warehouse Robotics Project
 
-The repository also contains implementations of some sample algorithms.
+Multi-robot warehouse simulation with global path planning, local collision avoidance, and synchronous traffic coordination. Built on **Dorabot Minions**, with Python 3 migration and experiments on congestion around shared loading/unloading ports.
 
-# File strcuture
-```
-Dorabot-Minions-Platform
-|
-|
-|―― src (python source codes)
-    |―― simulator.py (entrance of starting a simulator)
-    |―― server.py (in charge of task distribution and some centralized planning algorithm)
-    |―― environment.py (model workspace and functional areas)
-    |―― port_queue.py
-    |―― geometry.py, shape.py (geometry-related files)
-    |―― visualisation.py
-    |―― config.json (configuration file)
-    |―― contro.py (entrance of starting a control panel)
-    |―― interaction_handler.py
-    |
-    |―― agents
-    |   |―― agent.py (agent template)
-    |   |―― agent_state_machine.py (a sample implementation of agent state machine, see Fig.2)
-    |   |―― naive_agent.py (a basic sample agent)
-    |   |―― sensor.py
-    |
-    |―― global_planners (according to global-local architecture)
-    |   |―― global_planner.py (global planner template)
-    |   |―― sample_global_planner.py (a sample implementation of basic A*)
-    |   |―― layered_astar_planner.py (a A* algorithm with weight inflation)
-    |   |―― rrtstar_planner.py (a RRT* algorithm)
-    |   |―― multiagent_planner_local_entry.py (local entry point for multiagent global algorithm)
-    |
-    |―― multiagent_global_planners (according to global-local architecture)
-    |   |―― inash_planner.py
-    |   |―― marrtstar_planner.py
-    |
-    |―― local_planners
-    |   |―― local_planner.py (local planer template)
-    |   |―― virtual_force_planner.py (implementation of potential field methods)
-    |   |―― flc_local_planner.py
-    |
-    |―― representation
-    |   |―― gridmap.py (a data structure for grids-based representation)
-    |   |―― continuous_space.py (collision check for continuous-space-based algorithm)
-    |
-    |―― task_managers (responsible for task allocation)
-    |   |―― task_manager.py (task manager template)
-    |   |―― naive_task_manager.py (a sample implementation)
-    |
-    |―― template (template for local/global planners)
-    |
-    |―― protocol (communication data structure between simulator and control panel)
-    |
-    |―― map (predefined map)
+![Thirty-robot simulation from presentation slide 2](docs/images/image1.png)
+
+*An in-progress simulation screenshot, not a final throughput measurement. Black blocks are obstacles; numbered robots move between the upper and lower ports.*
+
+## Research focus
+
+How do dynamic global replanning and coordinated velocity execution affect robot contacts, congestion, throughput, and computation time?
+
+- **LayeredAStar** computes global routes and supports dynamic replanning.
+- **RVOPlanner** selects local motion based on neighboring robots.
+- **TrafficCoordinator** adjusts proposed velocities before synchronous physics execution.
+- Experiment runners instrument contacts, low-progress duration, stagnation, fallback and throughput.
+
+![Coordination workflow from slide 8](docs/images/image4.png)
+
+## Run locally
+
+Use a dedicated Python environment. The supplied migration notes document the original Windows/Python 3.12 environment; dependency installation has not been revalidated during documentation cleanup.
+
+```bash
+python -m venv .venv
+# Activate .venv for your shell, then:
+python -m pip install -r requirements.txt
+cd src
+python simulator.py
+# Five simulated minutes:
+python simulator.py -t 5
 ```
 
-# Installation
-This copy has been migrated to Python 3 and verified with Python 3.12.14 on Windows x64. See [Python 3 migration and setup instructions](PYTHON3_MIGRATION.md).
+Use Q to exit. See [installation notes](PYTHON3_MIGRATION.md) and [controls](USER_MANUAL.md). Configuration lives in `src/config.json`.
 
-From the repository root:
+From the repository root, inspect the controlled experiment runner before launching long simulations:
 
-    python -m pip install -r requirements.txt
-
-# Run the simulator
-```batch
- cd src
- python simulator.py 
+```bash
+python src/run_paired_coordination_experiments.py --help
+python src/run_paired_coordination_experiments.py --dry-run
+python src/run_scaling_experiments.py --help
+python test_python3.py
 ```
-Press Q/q for exit.
 
-You can let the simulator run for a certain time interval with the following command: 
- - python simulator.py -t [num] ([num] specifies the length of the time interval in minutes in the simulation world)
- - For example, the command python simulator.py -t 60 will run the simulation for 60 miniutes (note, the time is in simulation world) 
+The dry run checks isolated instrumentation; it is not a completed simulation or a performance benchmark.
 
-## [Other useful interaction control](USER_MANUAL.md)
+## Experiments and presentation figures
 
-# To Users
-## Set user's specific value in config.json
-- You can change all the values in this configuration file. However, it is highly recommended that the value of the "resoultion" field should be set to "1" (default).
-- If you set ports on top or bottom, the unloading or loading ports number must be smaller than the integer of floor(width / 3)
+**Result reconciliation is pending.** The owner identifies the presentation as containing updated results, but the supplied ZIP's recorded runs differ. Both versions are retained in [results and provenance](results/README.md); neither is silently substituted for the other.
 
-## Set the ports location in environment 
-In the simulator.py file
-```python
-def set_environment(self):
-    self.environment = Environment()
-    self.environment.create_gridmap()
-    self.environment.setup_walls()
-    '''Choose ports setup place here'''
-    self.environment.setup_loading_ports_on_row()
-    self.environment.setup_unloading_ports_on_bottom()
-    return self.environment
+### Preliminary dynamic-replanning comparison
 
-```
-- Port locations can be changed via the following functions: 
-  - For loading ports
-     * You can use setup_loading_ports_on_row(int row=0) to place ports along a row specified by the parameter (the default 0 refers to the top row).                       
-     * Or you can use setup_loading_ports_on_horizontal() to place half of the ports on top and half on bottom
-  - For unloading ports
-     * You can use setup_unloading_ports_on_bottom() to setup ports along the bottom row. 
-     * Or you can use setup_unloading_ports_in_mid() to setup ports along the middle row.  
+![Replanning ON/OFF at 10, 20 and 30 robots, presentation slide 5](docs/images/image2.png)
 
-## Customise local planners and global planners
-In the simulator.py file
-```python
-        general_local_planner = FLCPlanner
-        general_global_planner = LayeredAStar
-```
-- You can choose different planners here.
-- If you want to implement you own planner, you should go to the local_planners, global_planners or multiagent_global_planners folders to create you own planners.
-- Right now, the agent has orientation, but the orientation of agent may confuse some local planners. You can set the angular velocity to a sufficently large value (e.g., > 2 * pi)to avoid unexpected behaviors of agents
+This figure concerns dynamic global replanning. Its ON/OFF comparison must not be conflated with the later TrafficCoordinator experiment.
 
-## Customise high-level state transitions of agent
-- To test high-level control logics, you may want to create an state machine for the agent (a sample implementation is provided in agent_state_machine.py)
+### Original versus random-obstacle map
 
-## Customise task allocation algorithms
-- A sample implementaion is provided in the file task_managers/naive_task_manager.py
+![Thirty-robot map comparison from slide 16](docs/images/image14.png)
 
-# NOTE
-We only use pygame built-in primitive shapes for visualization as they only support integers and will automatically round float numbers.
+The presentation labels the left/right columns as original/random-obstacle maps. Reported throughput is 1,728/1,656 PPH. These are presentation results, not a newly executed benchmark.
 
-# UML of or-mars-prototype modules
-![](uml/simulation_module.png)
-# A sample state machine implemented in agent_state_machine.py
-- Each state corresponds to a state of the underlying system.
-- Each state transition corresponds to an atomic transitional function that does something and will modify the state upone completion
-![](uml/sample_state_machine.png)
+### Exploratory robot-count scaling
+
+![Scaling experiment from slide 21](docs/images/image21.png)
+
+The saved scaling CSV records 20–60 robots, one seed, five simulated minutes per run. The 70-robot point has no completed result. Zero recorded contacts do not establish freedom from congestion: the recorded 50/60-robot runs deliver no packages. See [recorded metrics](results/scaling_on_20261203_054429/run_results.csv).
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `src/simulator.py` | Simulation entry point |
+| `src/traffic_coordination.py` | Velocity coordination |
+| `src/agents/` | Agent state machine and sensing |
+| `src/global_planners/`, `src/local_planners/` | Route and motion planners |
+| `src/run_*experiments.py` | Experiment orchestration |
+| `results/` | Compact recorded metrics and result caveats |
+| `docs/images/` | Original images extracted from the supplied presentation |
+| `uml/` | Upstream architecture and state-machine diagrams |
+
+Runtime logs, copied experiment workspaces and backup source files are excluded from the maintained source tree. Empty package initializers remain intentional.
+
+## Attribution and licence
+
+This is an extension of Dorabot Minions, not an entirely original simulator. The upstream [LICENSE](LICENSE) is retained; this repository does not replace it with a permissive licence. Consult its terms before reuse or redistribution.
