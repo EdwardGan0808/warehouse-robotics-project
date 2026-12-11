@@ -1,0 +1,14 @@
+# Runtime logs / telemetry (contains files over GitHub's 100MB limit)
+experiment_logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/

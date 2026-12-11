@@ -1,0 +1,180 @@
+python simulator.py ^
+ --agent 10 ^
+ --port 4 4 ^
+ --size 45 20 ^
+ --gp LayeredAStar ^
+ --lp FLCPlanner ^
+ --obstacle "(10,5,2),(10,8,2),(18,5,2),(18,8,2),(26,5,2),(26,8,2)"
+
+
+python simulator.py ^
+ -t 5 ^
+ --agent 10 ^
+ --port 4 4 ^
+ --size 45 20 ^
+ --gp LayeredAStar ^
+ --lp RVOPlanner ^
+ --obstacle "(10,5,2),(10,8,2),(18,5,2),(18,8,2),(26,5,2),(26,8,2)"
+
+result:
+(ip_env) C:\HKUST\ip\dorabot_minions-python3\src> python simulator.py ^
+More?  -t 5 ^
+More?  --agent 10 ^
+More?  --port 4 4 ^
+More?  --size 45 20 ^
+More?  --gp LayeredAStar ^
+More?  --lp RVOPlanner ^
+More?  --obstacle "(10,5,2),(10,8,2),(18,5,2),(18,8,2),(26,5,2),(26,8,2)"
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.14)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+---------------------------------------------------------------------
+The duration will be 300.0 seconds or 5.0 minutes in simulation world
+---------------------------------------------------------------------
+0.0 minutes passed in simulation world
+0 seconds passed in real world
+---------------------------------------------------------------------
+1.0 minutes passed in simulation world
+60 seconds passed in real world
+PPH is 600.0 now
+---------------------------------------------------------------------
+Current PPH: 600.0
+2.0 minutes passed in simulation world
+120 seconds passed in real world
+PPH is 780.0 now
+---------------------------------------------------------------------
+Current PPH: 780.0
+3.0 minutes passed in simulation world
+180 seconds passed in real world
+PPH is 780.0 now
+---------------------------------------------------------------------
+Current PPH: 780.0
+4.0 minutes passed in simulation world
+241 seconds passed in real world
+PPH is 810.0 now
+---------------------------------------------------------------------
+Current PPH: 810.0
+5.0 minutes passed in simulation world
+301 seconds passed in real world
+PPH is 828.0 now
+---------------------------------------------------------------------
+Current PPH: 828.0
+('Time in seconds:', 300.0)
+('Number of Packages Delivered:', 69)
+
+
+
+python simulator.py ^
+ --agent 10 ^
+ --port 4 4 ^
+ --size 45 20 ^
+ --gp LayeredAStar ^
+ --lp RVOPlanner ^
+ --obstacle "(6,4,2),(10,4,2),(14,4,2),(18,4,2),(22,4,2),(26,4,2),(30,4,2),(34,4,2),(38,4,2),(6,7,2),(10,7,2),(14,7,2),(18,7,2),(22,7,2),(26,7,2),(30,7,2),(34,7,2),(38,7,2),(6,12,2),(10,12,2),(14,12,2),(18,12,2),(22,12,2),(26,12,2),(30,12,2),(34,12,2),(38,12,2),(6,15,2),(10,15,2),(14,15,2),(18,15,2),(22,15,2),(26,15,2),(30,15,2),(34,15,2),(38,15,2)"
+
+
+
+python simulator.py ^
+ -t 5 ^
+ --agent 10 ^
+ --port 4 4 ^
+ --size 45 20 ^
+ --gp LayeredAStar ^
+ --lp RVOPlanner ^
+ --obstacle "(6,4,2),(10,4,2),(14,4,2),(18,4,2),(22,4,2),(26,4,2),(30,4,2),(34,4,2),(38,4,2),(6,7,2),(10,7,2),(14,7,2),(18,7,2),(22,7,2),(26,7,2),(30,7,2),(34,7,2),(38,7,2),(6,12,2),(10,12,2),(14,12,2),(18,12,2),(22,12,2),(26,12,2),(30,12,2),(34,12,2),(38,12,2),(6,15,2),(10,15,2),(14,15,2),(18,15,2),(22,15,2),(26,15,2),(30,15,2),(34,15,2),(38,15,2)"
+
+(ip_env) C:\HKUST\ip\dorabot_minions-python3\src>python simulator.py ^
+More?  -t 5 ^
+More?  --agent 20 ^
+More?  --port 4 4 ^
+More?  --size 45 20 ^
+More?  --gp LayeredAStar ^
+More?  --lp RVOPlanner ^
+More?  --obstacle "(6,4,2),(10,4,2),(14,4,2),(18,4,2),(22,4,2),(26,4,2),(30,4,2),(34,4,2),(38,4,2),(6,7,2),(10,7,2),(14,7,2),(18,7,2),(22,7,2),(26,7,2),(30,7,2),(34,7,2),(38,7,2),(6,12,2),(10,12,2),(14,12,2),(18,12,2),(22,12,2),(26,12,2),(30,12,2),(34,12,2),(38,12,2),(6,15,2),(10,15,2),(14,15,2),(18,15,2),(22,15,2),(26,15,2),(30,15,2),(34,15,2),(38,15,2)"
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.14)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+---------------------------------------------------------------------
+The duration will be 300.0 seconds or 5.0 minutes in simulation world
+---------------------------------------------------------------------
+0.0 minutes passed in simulation world
+0 seconds passed in real world
+---------------------------------------------------------------------
+1.0 minutes passed in simulation world
+143 seconds passed in real world
+PPH is 960.0 now
+---------------------------------------------------------------------
+Current PPH: 960.0
+2.0 minutes passed in simulation world
+283 seconds passed in real world
+PPH is 1140.0 now
+---------------------------------------------------------------------
+Current PPH: 1140.0
+3.0 minutes passed in simulation world
+423 seconds passed in real world
+PPH is 1240.0 now
+---------------------------------------------------------------------
+Current PPH: 1240.0
+4.0 minutes passed in simulation world
+565 seconds passed in real world
+PPH is 1245.0 now
+---------------------------------------------------------------------
+Current PPH: 1245.0
+5.0 minutes passed in simulation world
+707 seconds passed in real world
+PPH is 1260.0 now
+---------------------------------------------------------------------
+Current PPH: 1260.0
+('Time in seconds:', 300.0)
+('Number of Packages Delivered:', 105)
+
+
+python simulator.py ^
+ --agent 30 ^
+ --port 4 4 ^
+ --size 45 20 ^
+ --gp LayeredAStar ^
+ --lp RVOPlanner ^
+ --obstacle "(6,4,2),(10,4,2),(14,4,2),(18,4,2),(22,4,2),(26,4,2),(30,4,2),(34,4,2),(38,4,2),(6,7,2),(10,7,2),(14,7,2),(18,7,2),(22,7,2),(26,7,2),(30,7,2),(34,7,2),(38,7,2),(6,12,2),(10,12,2),(14,12,2),(18,12,2),(22,12,2),(26,12,2),(30,12,2),(34,12,2),(38,12,2),(6,15,2),(10,15,2),(14,15,2),(18,15,2),(22,15,2),(26,15,2),(30,15,2),(34,15,2),(38,15,2)"
+
+(ip_env) C:\HKUST\ip\dorabot_minions-python3\src>python simulator.py ^
+More?  -t 5 ^
+More?  --agent 30 ^
+More?  --port 4 4 ^
+More?  --size 45 20 ^
+More?  --gp LayeredAStar ^
+More?  --lp RVOPlanner ^
+More?  --obstacle "(6,4,2),(10,4,2),(14,4,2),(18,4,2),(22,4,2),(26,4,2),(30,4,2),(34,4,2),(38,4,2),(6,7,2),(10,7,2),(14,7,2),(18,7,2),(22,7,2),(26,7,2),(30,7,2),(34,7,2),(38,7,2),(6,12,2),(10,12,2),(14,12,2),(18,12,2),(22,12,2),(26,12,2),(30,12,2),(34,12,2),(38,12,2),(6,15,2),(10,15,2),(14,15,2),(18,15,2),(22,15,2),(26,15,2),(30,15,2),(34,15,2),(38,15,2)"
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.14)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+---------------------------------------------------------------------
+The duration will be 300.0 seconds or 5.0 minutes in simulation world
+---------------------------------------------------------------------
+0.0 minutes passed in simulation world
+0 seconds passed in real world
+---------------------------------------------------------------------
+1.0 minutes passed in simulation world
+239 seconds passed in real world
+PPH is 1260.0 now
+---------------------------------------------------------------------
+Current PPH: 1260.0
+2.0 minutes passed in simulation world
+466 seconds passed in real world
+PPH is 1560.0 now
+---------------------------------------------------------------------
+Current PPH: 1560.0
+3.0 minutes passed in simulation world
+690 seconds passed in real world
+PPH is 1720.0 now
+---------------------------------------------------------------------
+Current PPH: 1720.0
+4.0 minutes passed in simulation world
+916 seconds passed in real world
+PPH is 1710.0 now
+---------------------------------------------------------------------
+Current PPH: 1710.0
+5.0 minutes passed in simulation world
+1138 seconds passed in real world
+PPH is 1752.0 now
+---------------------------------------------------------------------
+Current PPH: 1752.0
+('Time in seconds:', 300.0)
+('Number of Packages Delivered:', 146)
